@@ -32,7 +32,7 @@ function VisitorTracker() {
           country: geo.country_name || "",
           isp: geo.org || "",
         });
-        fetch("https://n8n.srv1305072.hstgr.cloud/webhook/portfolio-visitor", {
+        fetch("https://n8n.srv1647733.hstgr.cloud/webhook/portfolio-visitor", {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: payload,

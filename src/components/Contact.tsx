@@ -67,7 +67,7 @@ const TelegramIcon = ({ size = 16, className = "" }: { size?: number; className?
   </svg>
 );
 
-const CONTACT_WEBHOOK_URL = "https://n8n.srv1305072.hstgr.cloud/webhook/portfolio-contact";
+const CONTACT_WEBHOOK_URL = "https://n8n.srv1647733.hstgr.cloud/webhook/portfolio-contact";
 
 const Contact = () => {
   const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
