@@ -22,12 +22,6 @@ const buildSteps = [
 // ── Bottom nav ────────────────────────────────────────────────────────────────
 const bottomNav = ["PROCESS MAPPING", "AI SYSTEMS", "LEAD OPERATIONS", "AI AGENTS", "INTEGRATIONS", "TECH LEAD"];
 
-const cardStyle = {
-  background: "rgba(6, 10, 22, 0.78)",
-  border: "1px solid hsl(191 100% 42% / 0.22)",
-  boxShadow: "0 0 0 1px hsl(191 100% 42% / 0.08), 0 8px 40px hsl(191 100% 42% / 0.08), inset 0 1px 0 rgba(255,255,255,0.06)",
-};
-
 // ── Floating particles config ─────────────────────────────────────────────────
 const PARTICLE_COUNT = 22;
 
@@ -199,29 +193,26 @@ const Hero = () => {
         </motion.div>
 
         {/* ── VIDEO (left) + CARDS (right) ─────────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_540px] gap-8 lg:gap-10 items-start mb-8">
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="rounded-2xl p-3 relative"
-            style={cardStyle}
+            className="flex flex-col items-center gap-3"
           >
-            <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/60 rounded-tl-lg" />
-            <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/60 rounded-br-lg" />
-            <p className="text-primary/70 text-[10px] tracking-[0.28em] uppercase font-mono mb-2 px-1">
+            <p className="text-primary/80 text-[13px] tracking-[0.28em] uppercase font-mono text-center">
               AI RECEPTIONIST + AI LEAD GENERATION
             </p>
             <video
               controls
               playsInline
               preload="none"
-              poster="/video/portfolio-full-poster.jpg"
-              className="w-full aspect-video rounded-xl bg-black"
+              poster="/video/portfolio-portrait-poster.jpg"
+              className="w-full aspect-square lg:aspect-auto lg:h-[665px] object-cover rounded-[28px] bg-black ring-2 ring-primary/50 shadow-[0_0_55px_hsl(191_100%_42%/0.35)]"
               aria-label="Video: AI receptionist and AI lead generation systems"
             >
-              <source src="/video/portfolio-full.mp4" type="video/mp4" />
+              <source src="/video/portfolio-full-vertical.mp4" type="video/mp4" />
             </video>
           </motion.div>
 
@@ -229,56 +220,61 @@ const Hero = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-10"
+            style={{ textShadow: "0 0 2px #000, 0 2px 10px #000" }}
           >
-            <div className="rounded-2xl p-4 relative overflow-hidden" style={cardStyle}>
-              <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/60 rounded-tl-lg" />
-              <p className="text-primary/70 text-[10px] tracking-[0.28em] uppercase font-mono mb-3">WHAT I DO</p>
-              <ul className="space-y-1.5">
+            {/* What I do: open list with an accent rule, no box */}
+            <div className="pl-6 border-l-2 border-primary/60">
+              <p className="text-primary text-[13px] tracking-[0.28em] uppercase font-mono mb-4">WHAT I DO</p>
+              <ul className="space-y-3">
                 {whatIDo.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-xs font-mono text-foreground">
-                    <CheckCircle size={12} style={{ color: "#00f0ff" }} className="shrink-0" />
+                  <li key={item} className="flex items-center gap-3 text-xl font-semibold text-foreground tracking-wide">
+                    <CheckCircle size={19} style={{ color: "#00f0ff" }} className="shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <div style={{ borderTop: "1px solid hsl(191 100% 42% / 0.15)" }} className="mt-3 pt-2 flex items-center gap-2">
+              <div className="mt-4 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary pulse-cyan shrink-0" />
-                <span className="text-primary text-[10px] font-mono font-semibold tracking-widest">AUTOMATION ACTIVE</span>
+                <span className="text-primary text-xs font-mono font-semibold tracking-widest">AUTOMATION ACTIVE</span>
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 relative overflow-hidden" style={cardStyle}>
-              <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/50 rounded-br-xl" />
-              <p className="text-primary/70 text-[10px] tracking-[0.28em] uppercase font-mono mb-3">HOW I BUILD</p>
-              <ol className="space-y-2">
+            {/* How I build: numbered timeline, no box */}
+            <div>
+              <p className="text-primary text-[13px] tracking-[0.28em] uppercase font-mono mb-4">HOW I BUILD</p>
+              <ol>
                 {buildSteps.map((step, i) => (
-                  <li key={step.title} className="flex items-center gap-3">
+                  <li key={step.title} className="relative flex gap-4 pb-5 last:pb-0">
+                    {i < buildSteps.length - 1 && (
+                      <span className="absolute left-[17px] top-9 bottom-0 w-px bg-primary/35" />
+                    )}
                     <span
-                      className="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-mono shrink-0"
-                      style={{ background: `${step.color}18`, border: `1px solid ${step.color}40`, color: step.color }}
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-mono shrink-0"
+                      style={{ background: "hsl(222 47% 4%)", border: `1.5px solid ${step.color}`, color: step.color, boxShadow: `0 0 14px ${step.color}40` }}
                     >
                       {i + 1}
                     </span>
-                    <span className="min-w-0">
-                      <span className="block text-foreground text-xs font-semibold tracking-wide">{step.title}</span>
-                      <span className="block text-foreground/70 text-[10px] font-mono">{step.sub}</span>
+                    <span className="min-w-0 pt-0.5">
+                      <span className="block text-foreground text-lg font-semibold tracking-wide leading-tight">{step.title}</span>
+                      <span className="block text-foreground/80 text-sm font-mono mt-1">{step.sub}</span>
                     </span>
                   </li>
                 ))}
               </ol>
-              <div className="mt-3 pt-3 grid grid-cols-3 gap-2 text-center" style={{ borderTop: "1px solid hsl(191 100% 42% / 0.12)" }}>
-                {[
-                  { n: "30+", l: "Workflows" },
-                  { n: "10", l: "AI Agents" },
-                  { n: "3", l: "Pipelines" },
-                ].map((stat) => (
-                  <div key={stat.l}>
-                    <p className="font-bold text-lg leading-none" style={{ color: "#00f0ff", textShadow: "0 0 10px hsl(191 100% 42% / 0.5)" }}>{stat.n}</p>
-                    <p className="text-foreground/50 text-[10px] font-mono mt-0.5">{stat.l}</p>
-                  </div>
-                ))}
-              </div>
+            </div>
+
+            <div className="flex gap-12 pt-5" style={{ borderTop: "1px solid hsl(191 100% 42% / 0.25)" }}>
+              {[
+                { n: "30+", l: "Workflows" },
+                { n: "10", l: "AI Agents" },
+                { n: "3", l: "Pipelines" },
+              ].map((stat) => (
+                <div key={stat.l}>
+                  <p className="font-bold text-3xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{stat.n}</p>
+                  <p className="text-foreground/75 text-xs font-mono mt-1.5">{stat.l}</p>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
