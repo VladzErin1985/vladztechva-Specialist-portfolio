@@ -5,7 +5,7 @@ import {
   SiMake, SiOpenai, SiGoogle, SiSupabase,
   SiFigma, SiVercel, SiAirtable,
 } from "react-icons/si";
-import { Mic, Send, BarChart3, Link2, Target, Workflow, LayoutDashboard, ClipboardList, Clapperboard } from "lucide-react";
+import { Mic, Send, BarChart3, Link2, Target, Workflow, LayoutDashboard, ClipboardList, Clapperboard, MailCheck, ShieldCheck, MapPinned, Phone, Mail } from "lucide-react";
 
 type ToolIcon =
   | { type: "si"; component: React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }> }
@@ -51,6 +51,11 @@ const tools: Tool[] = [
   { name: "Softr.io", icon: { type: "lucide", component: LayoutDashboard, color: "#5E6AD2" }, category: "Dashboard", color: "#5E6AD2" },
   { name: "AppSheet", icon: { type: "lucide", component: ClipboardList, color: "#34A853" }, category: "Field App", color: "#34A853" },
   { name: "AI Video", icon: { type: "lucide", component: Clapperboard, color: "#EC4899" }, category: "AI Video", color: "#EC4899" },
+  { name: "MillionVerifier", icon: { type: "lucide", component: MailCheck, color: "#22C55E" }, category: "Email Verification", color: "#22C55E" },
+  { name: "ZeroBounce", icon: { type: "lucide", component: ShieldCheck, color: "#FACC15" }, category: "Email Verification", color: "#FACC15" },
+  { name: "Outscraper", icon: { type: "lucide", component: MapPinned, color: "#38BDF8" }, category: "Lead Data", color: "#38BDF8" },
+  { name: "Quo", icon: { type: "lucide", component: Phone, color: "#A78BFA" }, category: "Business Phone", color: "#A78BFA" },
+  { name: "Postmark", icon: { type: "lucide", component: Mail, color: "#FDE047" }, category: "Email Delivery", color: "#FDE047" },
 ];
 
 const containerVariants = {
@@ -79,27 +84,28 @@ const Tools = () => {
 
   return (
     <section id="tools" className="section-padding relative overflow-hidden" ref={ref}>
-      {/* Android transformation video — left side background, full height */}
+      {/* AI system video, full-section background */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <video
-          src="/video/tools-android-transform.mp4"
+          src="/video/hero-ai-system.mp4"
           autoPlay
           loop
           muted
           playsInline
           aria-hidden="true"
-          className="absolute h-full w-auto"
-          style={{ left: "-5%", top: 0, objectFit: "cover", objectPosition: "60% top" }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[80%] w-auto max-w-full object-contain"
+          style={{
+            // soft edges so the smaller video blends into the section background
+            maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)",
+          }}
         />
-        {/* Uniform dark wash so the cards stay fully readable over video motion */}
-        <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.72)" }} />
-        <div className="absolute inset-y-0 right-0" style={{
-          width: "65%",
-          background: "linear-gradient(to left, hsl(222 47% 4%) 55%, hsl(222 47% 4%/0.85) 75%, transparent 100%)",
-        }} />
+        {/* Dark wash so the cards stay readable over video motion */}
+        <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.65)" }} />
+        {/* Top seal also hides text baked into the footage */}
         <div className="absolute inset-x-0 top-0" style={{
-          height: "18%",
-          background: "linear-gradient(to bottom, hsl(222 47% 4%), transparent)",
+          height: "22%",
+          background: "linear-gradient(to bottom, hsl(222 47% 4%) 20%, transparent)",
         }} />
         <div className="absolute inset-x-0 bottom-0" style={{
           height: "18%",

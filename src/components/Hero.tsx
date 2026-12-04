@@ -4,11 +4,27 @@ import { ArrowRight, MapPin, CheckCircle } from "lucide-react";
 
 // ── What I do (right column, top card) ────────────────────────────────────────
 const whatIDo = [
-  "Identify business processes",
-  "Eliminate repetitive tasks",
-  "Build AI systems",
-  "Run lead operations",
-  "Lead the tech",
+  { title: "Identify business processes", sub: "Find where the work slows down" },
+  { title: "Eliminate repetitive tasks",  sub: "Take manual steps off your team" },
+  { title: "Build AI systems",            sub: "For calls, leads and follow-up" },
+  { title: "Run lead operations",         sub: "Sourcing, checking and sending" },
+  { title: "Lead the tech",               sub: "From the plan to daily upkeep" },
+];
+
+const itOps = [
+  "DNS and domain setup",
+  "Email authentication (SPF, DKIM, DMARC)",
+  "User accounts and access",
+  "Hosting and website deployments",
+  "Monitoring and troubleshooting",
+];
+
+const crmOps = [
+  "GoHighLevel workflow building",
+  "Round robin lead assignment",
+  "Stale and dead deal alerts",
+  "Follow-up reminders for stuck leads",
+  "Web form routing and fixes",
 ];
 
 // ── How I build (right column, bottom card) ───────────────────────────────────
@@ -41,56 +57,8 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
 
-      {/* ── BACKGROUND: hero video + layered overlays ───────────────────────── */}
+      {/* ── BACKGROUND: dark base + grid ────────────────────────────────────── */}
       <div className="absolute inset-0 z-0" style={{ background: "hsl(222 47% 4%)" }}>
-        {/* object-cover — fills the full container with zero letterbox gaps.
-            (object-contain was tried but left a visible seam/line on some viewport
-            aspect ratios where the fit was just slightly off — cover avoids that
-            failure mode entirely by never leaving any unfilled edge.) */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className="w-full h-full object-cover"
-          style={{ objectPosition: "center center" }}
-        >
-          <source src="/video/hero-ai-system.mp4" type="video/mp4" />
-        </video>
-
-        {/* Uniform dark wash — lightened so the video reads clearly instead of
-            washing out; the directional gradient below still darkens the text
-            side enough for the panels to stay legible */}
-        <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.15)" }} />
-
-        {/* Main directional gradient — left open, right sealed. Lightened across
-            the board vs. the original pass so the video stays visible everywhere,
-            still darkening progressively toward the right where the pipeline card sits. */}
-        <div className="absolute inset-0" style={{
-          background: `linear-gradient(to right,
-            hsl(222 47% 4% / 0.02) 0%,
-            hsl(222 47% 4% / 0.12) 25%,
-            hsl(222 47% 4% / 0.25) 48%,
-            hsl(222 47% 4% / 0.55) 68%,
-            hsl(222 47% 4% / 0.80) 80%)`
-        }} />
-
-        {/* Top seal — hides baked-in image text */}
-        <div className="absolute inset-x-0 top-0 h-44" style={{
-          background: "linear-gradient(to bottom, hsl(222 47% 4%) 0%, hsl(222 47% 4%/0.88) 35%, transparent 100%)"
-        }} />
-
-        {/* Bottom seal */}
-        <div className="absolute inset-x-0 bottom-0 h-52" style={{
-          background: "linear-gradient(to top, hsl(222 47% 4%) 0%, hsl(222 47% 4%/0.9) 35%, transparent 100%)"
-        }} />
-
-        {/* Subtle cyan vignette on far right edge */}
-        <div className="absolute inset-y-0 right-0 w-px"
-          style={{ background: "hsl(191 100% 42% / 0.15)", boxShadow: "0 0 80px 40px hsl(191 100% 42% / 0.04)" }}
-        />
-
         {/* Fine grid overlay */}
         <div className="absolute inset-0 opacity-[0.028]" style={{
           backgroundImage: `linear-gradient(hsl(191 100% 42%) 1px,transparent 1px),
@@ -128,19 +96,20 @@ const Hero = () => {
       </div>
 
       {/* ── CONTENT ─────────────────────────────────────────────────────────── */}
-      <div className="relative z-10 w-full max-w-[1640px] mx-auto px-6 md:px-12 pt-24 pb-8">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 pt-24 pb-12">
+      <div className="max-w-7xl mx-auto">
 
         {/* ── HEADLINE: who I am ───────────────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="flex flex-col items-center text-center gap-3 mb-8"
+          className="flex flex-col items-center text-center gap-3 mb-10"
         >
           <p className="text-primary/75 text-[11px] tracking-[0.34em] uppercase font-mono drop-shadow-[0_0_8px_hsl(191_100%_42%/0.4)]">
             AI SYSTEMS FOR GROWING BUSINESSES
           </p>
-          <h1 className="font-bold tracking-normal" style={{ fontSize: "clamp(1.8rem, 5.5vw, 4rem)", lineHeight: 1.05 }}>
+          <h1 className="font-bold tracking-normal" style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1.05 }}>
             <span style={{
               background: "linear-gradient(90deg, #ffffff 0%, #e2f8ff 30%, #00f0ff 65%, #38bdf8 100%)",
               WebkitBackgroundClip: "text",
@@ -193,7 +162,7 @@ const Hero = () => {
         </motion.div>
 
         {/* ── VIDEO (left) + CARDS (right) ─────────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_3px_minmax(0,1fr)] gap-8 lg:gap-12 items-stretch mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] gap-8 items-stretch mb-10">
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -201,16 +170,16 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="flex flex-col items-center gap-4"
           >
-            <p className="text-primary/80 text-[13px] tracking-[0.28em] uppercase font-mono text-center">
+            <p className="text-primary/80 text-xs tracking-[0.28em] uppercase font-mono text-center">
               AI RECEPTIONIST + AI LEAD GENERATION
             </p>
-            <div className="relative w-full aspect-square lg:aspect-auto lg:flex-1 lg:min-h-[620px]">
+            <div className="relative w-full aspect-square lg:aspect-auto lg:flex-1 lg:min-h-[480px]">
             <video
               controls
               playsInline
               preload="none"
               poster="/video/portfolio-portrait-poster.jpg"
-              className="absolute inset-0 w-full h-full object-cover rounded-[28px] bg-black ring-2 ring-primary/50 shadow-[0_0_55px_hsl(191_100%_42%/0.35)]"
+              className="absolute inset-0 w-full h-full object-cover rounded-2xl bg-black ring-1 ring-primary/50 shadow-[0_0_30px_hsl(191_100%_42%/0.25)]"
               aria-label="Video: AI receptionist and AI lead generation systems"
             >
               <source src="/video/portfolio-full-vertical.mp4" type="video/mp4" />
@@ -225,62 +194,90 @@ const Hero = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-col justify-between gap-6 lg:pl-0 xl:pl-8"
+            className="grid grid-cols-1 xl:grid-cols-2 content-between gap-x-8 gap-y-6"
             style={{
               textShadow: "0 0 2px #000, 0 2px 10px #000",
-              background: "radial-gradient(ellipse closest-side at 45% 50%, hsl(222 47% 4% / 0.85) 35%, hsl(222 47% 4% / 0.5) 70%, transparent 100%)",
             }}
           >
             {/* What I do: open list with an accent rule, no box */}
-            <div className="pl-7">
-              <p className="text-primary text-base tracking-[0.3em] uppercase font-mono mb-3">WHAT I DO</p>
-              <ul className="space-y-2.5">
+            <div>
+              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">WHAT I DO</p>
+              <ul className="space-y-3">
                 {whatIDo.map((item) => (
-                  <li key={item} className="flex items-center gap-4 text-2xl xl:text-[2.1rem] xl:leading-tight font-semibold text-foreground tracking-wide">
-                    <CheckCircle size={28} style={{ color: "#00f0ff" }} className="shrink-0" />
-                    {item}
+                  <li key={item.title} className="flex items-start gap-3">
+                    <CheckCircle size={18} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
+                    <span className="min-w-0">
+                      <span className="block text-base font-semibold text-foreground tracking-wide leading-snug">{item.title}</span>
+                      <span className="block text-foreground/75 text-xs font-mono mt-0.5">{item.sub}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
               <div className="mt-5 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary pulse-cyan shrink-0" />
-                <span className="text-primary text-sm font-mono font-semibold tracking-widest">AUTOMATION ACTIVE</span>
+                <span className="text-primary text-xs font-mono font-semibold tracking-widest">AUTOMATION ACTIVE</span>
               </div>
             </div>
 
             {/* How I build: numbered timeline, no box */}
-            <div className="pl-7">
-              <p className="text-primary text-base tracking-[0.3em] uppercase font-mono mb-3">HOW I BUILD</p>
+            <div>
+              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">HOW I BUILD</p>
               <ol>
                 {buildSteps.map((step, i) => (
-                  <li key={step.title} className="relative flex gap-5 pb-4 last:pb-0">
+                  <li key={step.title} className="relative flex gap-4 pb-3 last:pb-0">
                     {i < buildSteps.length - 1 && (
-                      <span className="absolute left-[23px] top-[48px] bottom-0 w-px bg-primary/35" />
+                      <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-primary/35" />
                     )}
                     <span
-                      className="w-12 h-12 rounded-full flex items-center justify-center text-lg font-mono shrink-0"
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-mono shrink-0"
                       style={{ background: "hsl(222 47% 4%)", border: `1.5px solid ${step.color}`, color: step.color, boxShadow: `0 0 14px ${step.color}40` }}
                     >
                       {i + 1}
                     </span>
-                    <span className="min-w-0 pt-1">
-                      <span className="block text-foreground text-2xl xl:text-[1.85rem] font-semibold tracking-wide leading-tight">{step.title}</span>
-                      <span className="block text-foreground/85 text-base xl:text-[1.2rem] font-mono mt-1">{step.sub}</span>
+                    <span className="min-w-0">
+                      <span className="block text-foreground text-base font-semibold tracking-wide leading-tight">{step.title}</span>
+                      <span className="block text-foreground/85 text-sm font-mono">{step.sub}</span>
                     </span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-4 ml-7" style={{ borderTop: "1px solid hsl(191 100% 42% / 0.25)" }}>
+            {/* IT and CRM share one row so their titles line up */}
+            <div className="xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-6 items-start">
+              <div>
+              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">IT AND ADMIN OPERATIONS</p>
+              <ul className="space-y-2">
+                {itOps.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
+                    <CheckCircle size={15} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              </div>
+              <div>
+              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">CRM OPERATIONS</p>
+              <ul className="space-y-2">
+                {crmOps.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
+                    <CheckCircle size={15} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              </div>
+            </div>
+
+            <div className="xl:col-span-2 grid grid-cols-3 gap-4 pt-4 text-center" style={{ borderTop: "1px solid hsl(191 100% 42% / 0.25)" }}>
               {[
-                { n: "30+", l: "Workflows" },
-                { n: "10", l: "AI Agents" },
-                { n: "3", l: "Pipelines" },
+                { n: "100+", l: "Workflows" },
+                { n: "20+", l: "AI Agents" },
+                { n: "10+", l: "Pipelines" },
               ].map((stat) => (
                 <div key={stat.l}>
-                  <p className="font-bold text-5xl xl:text-[3.4rem] leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{stat.n}</p>
-                  <p className="text-foreground/80 text-sm xl:text-base font-mono mt-2">{stat.l}</p>
+                  <p className="font-bold text-3xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{stat.n}</p>
+                  <p className="text-foreground/80 text-xs font-mono mt-2">{stat.l}</p>
                 </div>
               ))}
             </div>
@@ -322,6 +319,7 @@ const Hero = () => {
             Systems that keep running.
           </p>
         </motion.div>
+      </div>
       </div>
     </section>
   );
