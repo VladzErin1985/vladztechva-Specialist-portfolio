@@ -42,13 +42,13 @@ const stats = [
   { n: "10+", l: "Pipelines" },
 ];
 
-const label = "text-primary text-xs tracking-[0.3em] uppercase font-mono mb-4";
+const label = "text-primary text-sm tracking-[0.3em] uppercase font-mono mb-5";
 
 const List = ({ items }: { items: string[] }) => (
-  <ul className="space-y-2.5">
+  <ul className="space-y-3.5">
     {items.map((item) => (
-      <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
-        <CheckCircle size={15} className="shrink-0 mt-0.5 text-primary" />
+      <li key={item} className="flex items-start gap-3 text-base text-foreground/90">
+        <CheckCircle size={18} className="shrink-0 mt-1 text-primary" />
         {item}
       </li>
     ))}
@@ -66,18 +66,18 @@ const HologramVideo = () => {
     <div className="relative w-full">
       <div aria-hidden="true" className="absolute -inset-3 rounded-[28px] pointer-events-none" style={{ border: "1px solid hsl(191 100% 50% / 0.45)", boxShadow: "0 0 24px hsl(191 100% 50% / 0.18)" }} />
       <div className="relative rounded-3xl p-[7px]" style={{ background: "linear-gradient(145deg, #00e5ff, #8b5cf6)", boxShadow: "0 0 36px hsl(191 100% 50% / 0.4), 0 0 80px hsl(262 80% 60% / 0.28)" }}>
-        <div className="relative rounded-[18px] overflow-hidden bg-black" style={{ aspectRatio: "16 / 10" }}>
+        <div className="relative rounded-[18px] overflow-hidden bg-black" style={{ aspectRatio: "3 / 4" }}>
           <video
             ref={ref}
             controls={playing}
             playsInline
             preload="none"
-            poster="/video/avatar-architect-poster.jpg"
+            poster="/video/architect-portrait-poster.jpg"
             className="absolute inset-0 w-full h-full object-cover"
             aria-label="Hologram video: how Vladimir builds AI systems"
             onEnded={() => setPlaying(false)}
           >
-            <source src="/video/avatar-architect.mp4" type="video/mp4" />
+            <source src="/video/architect-portrait.mp4" type="video/mp4" />
           </video>
           {!playing && (
             <button type="button" onClick={play} aria-label="Play the hologram video" className="absolute inset-0 flex items-center justify-center group">
@@ -98,25 +98,25 @@ const HowIWork = () => (
     <div className="max-w-7xl mx-auto relative z-10">
       <SectionTitle title="How I Work" subtitle="From mapping the process to keeping the system running." />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-12 lg:gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.5fr)] gap-12 lg:gap-16 items-start">
         {/* LEFT: plain content, no boxes */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="space-y-10 lg:order-2"
+          className="space-y-12 lg:order-2 lg:-mt-[4.2rem]"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
             <div>
               <p className={label}>What I do</p>
-              <ul className="space-y-3.5">
+              <ul className="space-y-5">
                 {whatIDo.map((item) => (
                   <li key={item.title} className="flex items-start gap-3">
-                    <CheckCircle size={18} className="shrink-0 mt-0.5 text-primary" />
+                    <CheckCircle size={22} className="shrink-0 mt-1 text-primary" />
                     <span>
-                      <span className="block text-base font-semibold text-foreground leading-snug">{item.title}</span>
-                      <span className="block text-foreground/70 text-xs font-mono mt-0.5">{item.sub}</span>
+                      <span className="block text-xl font-semibold text-foreground leading-snug">{item.title}</span>
+                      <span className="block text-foreground/75 text-sm font-mono mt-1">{item.sub}</span>
                     </span>
                   </li>
                 ))}
@@ -126,17 +126,17 @@ const HowIWork = () => (
               <p className={label}>How I build</p>
               <ol>
                 {buildSteps.map((step, i) => (
-                  <li key={step.title} className="relative flex gap-4 pb-4 last:pb-0">
-                    {i < buildSteps.length - 1 && <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-primary/35" />}
+                  <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
+                    {i < buildSteps.length - 1 && <span className="absolute left-[21px] top-[44px] bottom-0 w-px bg-primary/35" />}
                     <span
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-mono shrink-0"
+                      className="w-11 h-11 rounded-full flex items-center justify-center text-base font-mono shrink-0"
                       style={{ background: "hsl(222 47% 4%)", border: `1.5px solid ${step.color}`, color: step.color, boxShadow: `0 0 14px ${step.color}40` }}
                     >
                       {i + 1}
                     </span>
                     <span>
-                      <span className="block text-foreground text-base font-semibold leading-tight">{step.title}</span>
-                      <span className="block text-foreground/80 text-sm font-mono">{step.sub}</span>
+                      <span className="block text-foreground text-xl font-semibold leading-tight">{step.title}</span>
+                      <span className="block text-foreground/80 text-sm md:text-base font-mono mt-0.5">{step.sub}</span>
                     </span>
                   </li>
                 ))}
@@ -158,8 +158,8 @@ const HowIWork = () => (
           <div className="grid grid-cols-3 gap-4 pt-2">
             {stats.map((st) => (
               <div key={st.l}>
-                <p className="font-bold text-4xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{st.n}</p>
-                <p className="text-foreground/80 text-xs font-mono mt-2">{st.l}</p>
+                <p className="font-bold text-5xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{st.n}</p>
+                <p className="text-foreground/80 text-sm font-mono mt-2">{st.l}</p>
               </div>
             ))}
           </div>
