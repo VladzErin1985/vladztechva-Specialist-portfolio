@@ -1,18 +1,24 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import Waves from "@/components/Waves";
-import { ArrowRight, MapPin, Play, Volume2, Maximize } from "lucide-react";
+import { ArrowRight, MapPin, Play, Volume2, Maximize, X } from "lucide-react";
 
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const play = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    setPlaying(true);
-    v.play().catch(() => undefined);
-  };
+  // Lightbox: close on Escape and lock page scroll while it is open
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   return (
     <section id="home" className="relative z-20">
@@ -160,42 +166,27 @@ const Hero = () => {
                 }}
               >
                 <div className="relative rounded-[18px] overflow-hidden bg-black" style={{ aspectRatio: "5 / 4" }}>
-                  <video
-                    ref={videoRef}
-                    controls={playing}
-                    playsInline
-                    preload="none"
-                    poster="/video/portfolio-landscape-poster.jpg"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    aria-label="Video: AI receptionist and AI lead generation systems"
-                    onEnded={() => setPlaying(false)}
+                  <img src="/video/portfolio-landscape-poster.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 flex items-center gap-3 text-[11px] font-mono text-white/90" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)" }}>
+                    <Play size={11} fill="currentColor" />
+                    <span>0:00 / 2:40</span>
+                    <span className="flex-1 h-[3px] rounded-full bg-white/25" />
+                    <Volume2 size={14} />
+                    <Maximize size={13} />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    aria-label="Play the AI receptionist and lead generation video"
+                    className="absolute inset-0 flex items-center justify-center group"
                   >
-                    <source src="/video/portfolio-full-landscape.mp4" type="video/mp4" />
-                  </video>
-                  {!playing && (
-                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 flex items-center gap-3 text-[11px] font-mono text-white/90" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)" }}>
-                      <Play size={11} fill="currentColor" />
-                      <span>0:00 / 2:40</span>
-                      <span className="flex-1 h-[3px] rounded-full bg-white/25" />
-                      <Volume2 size={14} />
-                      <Maximize size={13} />
-                    </div>
-                  )}
-                  {!playing && (
-                    <button
-                      type="button"
-                      onClick={play}
-                      aria-label="Play the AI receptionist and lead generation video"
-                      className="absolute inset-0 flex items-center justify-center group"
+                    <span
+                      className="w-[68px] h-[68px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
+                      style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 0 30px rgba(255,255,255,0.45)" }}
                     >
-                      <span
-                        className="w-[68px] h-[68px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
-                        style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 0 30px rgba(255,255,255,0.45)" }}
-                      >
-                        <Play size={28} className="text-[hsl(222_47%_8%)] ml-1" fill="currentColor" />
-                      </span>
-                    </button>
-                  )}
+                      <Play size={28} className="text-[hsl(222_47%_8%)] ml-1" fill="currentColor" />
+                    </span>
+                  </button>
                 </div>
               </div>
               {[
@@ -227,6 +218,47 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
+      {open &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI receptionist and lead generation video"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8"
+            style={{ background: "rgba(2,6,16,0.88)", backdropFilter: "blur(6px)" }}
+            onClick={() => setOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close video"
+              className="absolute top-4 right-4 md:top-6 md:right-6 w-11 h-11 rounded-full flex items-center justify-center text-foreground"
+              style={{ border: "1px solid hsl(191 100% 50% / 0.6)", background: "hsl(222 47% 7% / 0.9)", boxShadow: "0 0 18px hsl(191 100% 50% / 0.3)" }}
+            >
+              <X size={20} />
+            </button>
+            <div
+              className="rounded-2xl p-[5px]"
+              style={{
+                background: "linear-gradient(145deg, #00e5ff, #8b5cf6)",
+                boxShadow: "0 0 50px hsl(191 100% 50% / 0.4), 0 0 100px hsl(262 80% 60% / 0.3)",
+                width: "min(94vw, calc((100vh - 4rem) * 16 / 9))",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <video
+                src="/video/portfolio-full-landscape.mp4"
+                poster="/video/portfolio-landscape-poster.jpg"
+                controls
+                autoPlay
+                playsInline
+                className="block w-full rounded-xl bg-black"
+                style={{ aspectRatio: "16 / 9" }}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
