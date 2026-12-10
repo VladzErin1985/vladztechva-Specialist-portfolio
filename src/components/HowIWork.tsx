@@ -8,7 +8,7 @@ import SectionTitle from "@/components/SectionTitle";
 const whatIDo = [
   { title: "Identify business processes", sub: "Find where the work slows down" },
   { title: "Eliminate repetitive tasks", sub: "Take manual steps off your team" },
-  { title: "Build AI systems", sub: "For calls, leads and follow-up" },
+  { title: "Build AI systems", sub: "For calls, leads, follow-up and business operations", em: "business operations" },
   { title: "Run lead operations", sub: "Sourcing, checking and sending" },
   { title: "Lead the tech", sub: "From the plan to daily upkeep" },
 ];
@@ -116,7 +116,16 @@ const HowIWork = () => (
                     <CheckCircle size={22} className="shrink-0 mt-1 text-primary" />
                     <span>
                       <span className="block text-xl font-semibold text-foreground leading-snug">{item.title}</span>
-                      <span className="block text-foreground/75 text-sm font-mono mt-1">{item.sub}</span>
+                      <span className="block text-foreground/75 text-sm font-mono mt-1">
+                        {"em" in item && item.em ? (
+                          <>
+                            {item.sub.replace(item.em, "")}
+                            <span className="text-primary font-bold" style={{ textShadow: "0 0 10px hsl(191 100% 50% / 0.6)" }}>{item.em}</span>
+                          </>
+                        ) : (
+                          item.sub
+                        )}
+                      </span>
                     </span>
                   </li>
                 ))}

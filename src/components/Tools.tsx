@@ -3,7 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import Waves from "@/components/Waves";
 import { useInView } from "react-intersection-observer";
 import {
-  SiN8N, SiAnthropic, SiNotion, SiSlack, SiZapier,
+  SiN8N, SiNotion, SiSlack, SiZapier,
   SiMake, SiOpenai, SiGoogle, SiSupabase,
   SiFigma, SiVercel, SiAirtable,
 } from "react-icons/si";
@@ -34,7 +34,6 @@ const tools: Tool[] = [
   { name: "n8n", icon: { type: "si", component: SiN8N }, category: "Automation", color: "#EA4B71" },
   { name: "Pipedrive", icon: { type: "lucide", component: Workflow, color: "#25CA3E" }, category: "CRM", color: "#25CA3E" },
   { name: "Retell AI", icon: { type: "lucide", component: Mic, color: "#818CF8" }, category: "Voice AI", color: "#818CF8" },
-  { name: "Claude API", icon: { type: "si", component: SiAnthropic }, category: "AI", color: "#D97706" },
   { name: "Apollo.io", icon: { type: "lucide", component: Target, color: "#3B82F6" }, category: "Lead Gen", color: "#3B82F6" },
   { name: "Instantly", icon: { type: "lucide", component: Send, color: "#F97316" }, category: "Outreach", color: "#F97316" },
   { name: "Notion", icon: { type: "si", component: SiNotion }, category: "Knowledge Base", color: "#E2E8F0" },

@@ -9,7 +9,7 @@ const services = [
   { icon: Network, title: "Multi-Agent Orchestration", description: "Outbound, reply triage, qualification and tier routing agents working together through n8n." },
   { icon: Phone, title: "Voice AI Integration", description: "Retell AI voice agents: outbound calling, call analysis and Pipedrive sync from every call." },
   { icon: Zap, title: "n8n Workflow Architecture", description: "Production n8n workflows: webhooks, multi-branch routing, lead scoring, Notion and Slack." },
-  { icon: Bot, title: "AI Agent Development", description: "Purpose-built Claude agents for lead qualification, email drafting, reply triage and call QA." },
+  { icon: Bot, title: "AI Agent Development", description: "Purpose-built AI agents for lead qualification, email drafting, reply triage and call QA." },
   { icon: Building2, title: "CRM Pipeline Engineering", description: "Pipedrive and Momentum AMS pipelines, stage routing, custom fields and automation triggers." },
   { icon: Globe, title: "GHL Systems & Funnels", description: "GoHighLevel setups: pipelines, funnels, quiz builders, A2P 10DLC, snapshots and round robin." },
   { icon: Layers, title: "Funnel Design & Integration", description: "Conversion funnels connected end to end: form, AI qualification, CRM stage and follow-up." },
