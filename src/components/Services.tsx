@@ -25,7 +25,7 @@ const Services = () => {
 
   return (
     <section id="services" className="relative px-6 md:px-12 lg:px-16 py-12 md:py-14 overflow-hidden" ref={ref}>
-      <Waves className="top-0" height={200} id="wvs" />
+      <Waves className="bottom-[-60px]" height={200} id="wvs" />
       {/* soft violet wave glow behind the cards */}
       <div
         aria-hidden="true"

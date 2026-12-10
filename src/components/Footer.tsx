@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Linkedin, Mail, ExternalLink, Heart, Code2 } from "lucide-react";
+import { Linkedin, Mail, ExternalLink, Code2 } from "lucide-react";
 
 const footerLinks = [
   { label: "Services", href: "#services" },
@@ -59,15 +59,7 @@ const Footer = () => (
 
     <div className="relative max-w-7xl mx-auto mt-6 pt-6 border-t border-primary/15 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p className="text-muted-foreground text-xs flex items-center gap-1">
-        © {new Date().getFullYear()} Vladimir Napigkit. Made with
-        <motion.span
-          animate={{ scale: [1, 1.3, 1] }}
-          transition={{ duration: 0.8, repeat: Infinity, delay: 2 }}
-          className="inline-flex"
-        >
-          <Heart size={12} className="text-destructive fill-destructive" />
-        </motion.span>
-        and AI.
+        © {new Date().getFullYear()} Vladimir Napigkit. All rights reserved.
       </p>
       <p className="text-muted-foreground text-xs flex items-center gap-1">
         <Code2 size={12} />

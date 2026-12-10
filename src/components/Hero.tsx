@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import Waves from "@/components/Waves";
+import Cityscape from "@/components/Cityscape";
 import { ArrowRight, MapPin, Play, Volume2, Maximize, X } from "lucide-react";
 
 const Hero = () => {
@@ -40,7 +41,10 @@ const Hero = () => {
           }}
         />
       </div>
-      <Waves className="bottom-0" height={260} id="wvh" />
+      <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none" style={{ maskImage: "linear-gradient(to right, transparent 10%, #000 55%), linear-gradient(to bottom, #000 55%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 10%, #000 55%)" }}>
+        <Cityscape className="absolute bottom-0 inset-x-0 w-full h-[96%] opacity-[0.55] blur-[1px]" />
+      </div>
+      <Waves className="bottom-[-210px]" height={300} id="wvh" />
 
       <div className="relative z-10 w-full px-6 md:px-12 lg:px-[4.5%] pt-24 lg:pt-[7.5vw] pb-10 lg:pb-0">
         <div className="max-w-[1500px] mx-auto flex flex-col gap-10 lg:gap-0 lg:block relative lg:h-[clamp(500px,40vw,610px)]">
