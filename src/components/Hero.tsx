@@ -1,325 +1,231 @@
-import { useMemo } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, CheckCircle } from "lucide-react";
-
-// ── What I do (right column, top card) ────────────────────────────────────────
-const whatIDo = [
-  { title: "Identify business processes", sub: "Find where the work slows down" },
-  { title: "Eliminate repetitive tasks",  sub: "Take manual steps off your team" },
-  { title: "Build AI systems",            sub: "For calls, leads and follow-up" },
-  { title: "Run lead operations",         sub: "Sourcing, checking and sending" },
-  { title: "Lead the tech",               sub: "From the plan to daily upkeep" },
-];
-
-const itOps = [
-  "DNS and domain setup",
-  "Email authentication (SPF, DKIM, DMARC)",
-  "User accounts and access",
-  "Hosting and website deployments",
-  "Monitoring and troubleshooting",
-];
-
-const crmOps = [
-  "GoHighLevel workflow building",
-  "Round robin lead assignment",
-  "Stale and dead deal alerts",
-  "Follow-up reminders for stuck leads",
-  "Web form routing and fixes",
-];
-
-// ── How I build (right column, bottom card) ───────────────────────────────────
-const buildSteps = [
-  { title: "Map the Process",   sub: "Find where time and leads are lost",   color: "#00f0ff" },
-  { title: "Design the System", sub: "Decide what AI handles",               color: "#818cf8" },
-  { title: "Build and Connect", sub: "Leads, calls, follow-up and records",  color: "#34d399" },
-  { title: "Run and Improve",   sub: "Monitor, fix and keep it working",     color: "#f59e0b" },
-];
-
-// ── Bottom nav ────────────────────────────────────────────────────────────────
-const bottomNav = ["PROCESS MAPPING", "AI SYSTEMS", "LEAD OPERATIONS", "AI AGENTS", "INTEGRATIONS", "TECH LEAD"];
-
-// ── Floating particles config ─────────────────────────────────────────────────
-const PARTICLE_COUNT = 22;
+import Waves from "@/components/Waves";
+import { ArrowRight, MapPin, Play, Volume2, Maximize } from "lucide-react";
 
 const Hero = () => {
-  // Generate stable particle positions (no random per-render)
-  const particles = useMemo(() =>
-    Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-      id: i,
-      x: (i * 4.7 + 3) % 100,
-      y: (i * 7.3 + 10) % 100,
-      size: (i % 3) + 1.5,
-      dur: 3 + (i % 4),
-      delay: (i * 0.31) % 2.5,
-      opacity: 0.25 + (i % 3) * 0.15,
-    })), []);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const play = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    setPlaying(true);
+    v.play().catch(() => undefined);
+  };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-
-      {/* ── BACKGROUND: dark base + grid ────────────────────────────────────── */}
-      <div className="absolute inset-0 z-0" style={{ background: "hsl(222 47% 4%)" }}>
-        {/* Fine grid overlay */}
-        <div className="absolute inset-0 opacity-[0.028]" style={{
-          backgroundImage: `linear-gradient(hsl(191 100% 42%) 1px,transparent 1px),
-                            linear-gradient(90deg,hsl(191 100% 42%) 1px,transparent 1px)`,
-          backgroundSize: "56px 56px"
-        }} />
-      </div>
-
-      {/* ── FLOATING PARTICLES ──────────────────────────────────────────────── */}
-      <div className="absolute inset-0 z-[1] pointer-events-none">
-        {particles.map(p => (
-          <motion.div
-            key={p.id}
-            className="absolute rounded-full"
-            style={{
-              left: `${p.x}%`, top: `${p.y}%`,
-              width: p.size, height: p.size,
-              background: "hsl(191 100% 60%)",
-              boxShadow: `0 0 ${p.size * 3}px hsl(191 100% 60% / 0.7)`,
-              opacity: p.opacity,
-            }}
-            animate={{ y: [0, -18, 0], opacity: [p.opacity, p.opacity * 1.6, p.opacity] }}
-            transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
-          />
-        ))}
-      </div>
-
-      {/* ── SCAN LINE ───────────────────────────────────────────────────────── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.015] z-[2]">
-        <motion.div
-          animate={{ y: ["0%", "100vh"] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
-          className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent"
+    <section id="home" className="relative z-20">
+      {/* Background: deep navy with violet and cyan glow */}
+      <div className="absolute inset-0 z-0" style={{ background: "hsl(222 47% 4%)", maskImage: "linear-gradient(to bottom, #000 62%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 100%)" }}>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(34% 70% at 45% 48%, hsl(214 100% 50% / 0.38), transparent 72%), radial-gradient(55% 60% at 48% 42%, hsl(262 80% 45% / 0.30), transparent 70%), radial-gradient(40% 45% at 92% 12%, hsl(191 100% 42% / 0.20), transparent 70%), radial-gradient(45% 40% at 5% 95%, hsl(191 100% 42% / 0.14), transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "linear-gradient(hsl(191 100% 42%) 1px,transparent 1px), linear-gradient(90deg,hsl(191 100% 42%) 1px,transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
         />
       </div>
+      <Waves className="bottom-0" height={260} id="wvh" />
 
-      {/* ── CONTENT ─────────────────────────────────────────────────────────── */}
-      <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 pt-24 pb-12">
-      <div className="max-w-7xl mx-auto">
-
-        {/* ── HEADLINE: who I am ───────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="flex flex-col items-center text-center gap-3 mb-10"
-        >
-          <p className="text-primary/75 text-[11px] tracking-[0.34em] uppercase font-mono drop-shadow-[0_0_8px_hsl(191_100%_42%/0.4)]">
-            AI SYSTEMS FOR GROWING BUSINESSES
-          </p>
-          <h1 className="font-bold tracking-normal" style={{ fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1.05 }}>
-            <span style={{
-              background: "linear-gradient(90deg, #ffffff 0%, #e2f8ff 30%, #00f0ff 65%, #38bdf8 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              filter: "drop-shadow(0 0 28px hsl(191 100% 42% / 0.70)) drop-shadow(0 0 60px hsl(191 100% 42% / 0.35)) drop-shadow(2px 4px 0px rgba(0,0,0,0.9))",
-            }}>VLADIMIR NAPIGKIT</span>
-          </h1>
-          <p
-            className="text-[13px] font-mono tracking-[0.26em] uppercase"
-            style={{ color: "#00f0ff", textShadow: "0 0 18px hsl(191 100% 42% / 0.65), 0 0 40px hsl(191 100% 42% / 0.25)" }}
-          >
-            AI AUTOMATION ARCHITECT · AI LEAD TECH
-          </p>
-          <div className="flex items-center gap-2 text-foreground/50 text-xs font-mono">
-            <MapPin size={11} style={{ color: "#00f0ff" }} />
-            <span>Zamboanga City, Philippines · UTC+8</span>
-          </div>
-          <p className="max-w-3xl text-sm md:text-base text-foreground/90 leading-relaxed [text-wrap:balance]" style={{ textShadow: "0 1px 8px #000, 0 0 2px #000" }}>
-            I identify the processes that slow a business down, remove the repetitive tasks, and build the AI systems
-            that handle them. I run lead operations and lead the tech behind it.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 mt-1">
-            <motion.a
-              href="#projects"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
-              style={{
-                background: "linear-gradient(135deg, hsl(191 100% 42%) 0%, hsl(210 100% 55%) 100%)",
-                color: "hsl(222 47% 4%)",
-                boxShadow: "0 0 24px hsl(191 100% 42% / 0.4), 0 4px 16px hsl(191 100% 42% / 0.2)",
-              }}
-            >
-              View My Work <ArrowRight size={15} />
-            </motion.a>
-            <motion.a
-              href="#contact"
-              whileHover={{ y: -3, background: "hsl(191 100% 42% / 0.1)" }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-foreground font-semibold text-sm transition-colors"
-              style={{
-                border: "1px solid hsl(191 100% 42% / 0.3)",
-                boxShadow: "0 0 12px hsl(191 100% 42% / 0.08), inset 0 0 12px hsl(191 100% 42% / 0.04)",
-              }}
-            >
-              Get In Touch
-            </motion.a>
-          </div>
-        </motion.div>
-
-        {/* ── VIDEO (left) + CARDS (right) ─────────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] gap-8 items-stretch mb-10">
-
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-[4.5%] pt-24 lg:pt-[7.5vw] pb-10 lg:pb-0">
+        <div className="max-w-[1500px] mx-auto flex flex-col gap-10 lg:gap-0 lg:block relative lg:h-[clamp(500px,40vw,610px)]">
+          {/* LEFT: headline */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-col items-center gap-4"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="order-2 lg:absolute lg:left-0 lg:top-[1.5vw] lg:w-[36%]"
           >
-            <p className="text-primary/80 text-xs tracking-[0.28em] uppercase font-mono text-center">
-              AI RECEPTIONIST + AI LEAD GENERATION
+            <p className="font-mono text-xs md:text-sm tracking-[0.35em] uppercase mb-4">
+              <span className="text-primary">Automate</span>
+              <span className="text-foreground/40"> • </span>
+              <span className="text-primary">Optimize</span>
+              <span className="text-foreground/40"> • </span>
+              <span style={{ color: "#a78bfa" }}>Grow</span>
             </p>
-            <div className="relative w-full aspect-square lg:aspect-auto lg:flex-1 lg:min-h-[480px]">
-            <video
-              controls
-              playsInline
-              preload="none"
-              poster="/video/portfolio-portrait-poster.jpg"
-              className="absolute inset-0 w-full h-full object-cover rounded-2xl bg-black ring-1 ring-primary/50 shadow-[0_0_30px_hsl(191_100%_42%/0.25)]"
-              aria-label="Video: AI receptionist and AI lead generation systems"
-            >
-              <source src="/video/portfolio-full-vertical.mp4" type="video/mp4" />
-            </video>
+            <h1 className="font-bold leading-[1.0] tracking-tight" style={{ fontSize: "clamp(2.8rem, 5.6vw, 4.8rem)" }}>
+              <span className="block text-foreground">Lead &amp; Voice</span>
+              <span
+                className="block"
+                style={{
+                  background: "linear-gradient(90deg, #00f0ff 0%, #38bdf8 45%, #8b5cf6 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  filter: "drop-shadow(0 0 24px hsl(191 100% 50% / 0.35))",
+                }}
+              >
+                AI Systems
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[410px] text-[16.5px] text-foreground/90 leading-relaxed">
+              I identify the business processes that slow a team down, remove the repetitive tasks, and build the AI systems for lead generation, voice reception and business operations.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <motion.a
+                href="#projects"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm"
+                style={{
+                  background: "linear-gradient(90deg, #00e5ff 0%, #6d7bff 100%)",
+                  color: "hsl(222 47% 4%)",
+                  boxShadow: "0 0 28px hsl(191 100% 50% / 0.45)",
+                }}
+              >
+                View My Portfolio <ArrowRight size={16} />
+              </motion.a>
+              <motion.a
+                href="#contact"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-foreground"
+                style={{ border: "1px solid hsl(191 100% 50% / 0.55)", boxShadow: "0 0 16px hsl(191 100% 50% / 0.15), inset 0 0 14px hsl(191 100% 50% / 0.08)" }}
+              >
+                Hire Me
+              </motion.a>
             </div>
+            <div className="mt-8">
+              <p
+                className="font-extrabold tracking-tight leading-none"
+                style={{
+                  fontSize: "clamp(2rem, 3.4vw, 3.1rem)",
+                  background: "linear-gradient(90deg, #ffffff 0%, #7dd3fc 55%, #a78bfa 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  filter: "drop-shadow(0 0 18px hsl(191 100% 50% / 0.35))",
+                }}
+              >
+                Vladimir C. Napigkit
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {["AI Automation Architect", "AI Lead Tech"].map((t) => (
+                  <span
+                    key={t}
+                    className="px-4 py-1.5 rounded-full text-sm md:text-base font-semibold text-foreground"
+                    style={{ border: "1px solid hsl(191 100% 50% / 0.6)", background: "hsl(191 100% 50% / 0.08)", boxShadow: "0 0 16px hsl(191 100% 50% / 0.25), inset 0 0 10px hsl(191 100% 50% / 0.08)" }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="mt-3 flex items-center gap-2 text-foreground/55 text-xs font-mono">
+              <MapPin size={12} className="text-primary" />
+              Zamboanga City, Philippines · UTC+8
+            </p>
           </motion.div>
 
-          {/* Divider between video and content */}
-          <div aria-hidden="true" className="hidden lg:block self-stretch rounded-full bg-gradient-to-b from-primary/40 via-primary to-primary/40" />
+          {/* CENTRE: the Neon avatar, still (no animation) */}
+          <div className="order-1 relative h-[420px] sm:h-[480px] flex items-end justify-center lg:absolute lg:left-[45%] lg:-translate-x-1/2 lg:bottom-[-5vw] lg:h-[clamp(480px,45vw,700px)] lg:w-auto lg:z-20 pointer-events-none">
+            <img
+              src="/images/avatar-neon.png"
+              alt="Vladimir Napigkit, AI Automation Architect"
+              className="h-full w-auto max-w-none object-contain"
+              style={{ maskImage: "radial-gradient(ellipse 62% 66% at 50% 46%, #000 52%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse 62% 66% at 50% 46%, #000 52%, transparent 100%)" }}
+            />
+          </div>
 
+          {/* RIGHT: AI video card, neon double frame, caption pill overlapping its bottom edge */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="grid grid-cols-1 xl:grid-cols-2 content-between gap-x-8 gap-y-6"
-            style={{
-              textShadow: "0 0 2px #000, 0 2px 10px #000",
-            }}
+            className="order-3 flex flex-col items-center lg:absolute lg:right-0 lg:top-[3.2vw] lg:w-[35.5%] lg:z-30"
           >
-            {/* What I do: open list with an accent rule, no box */}
-            <div>
-              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">WHAT I DO</p>
-              <ul className="space-y-3">
-                {whatIDo.map((item) => (
-                  <li key={item.title} className="flex items-start gap-3">
-                    <CheckCircle size={18} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
-                    <span className="min-w-0">
-                      <span className="block text-base font-semibold text-foreground tracking-wide leading-snug">{item.title}</span>
-                      <span className="block text-foreground/75 text-xs font-mono mt-0.5">{item.sub}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary pulse-cyan shrink-0" />
-                <span className="text-primary text-xs font-mono font-semibold tracking-widest">AUTOMATION ACTIVE</span>
-              </div>
-            </div>
-
-            {/* How I build: numbered timeline, no box */}
-            <div>
-              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">HOW I BUILD</p>
-              <ol>
-                {buildSteps.map((step, i) => (
-                  <li key={step.title} className="relative flex gap-4 pb-3 last:pb-0">
-                    {i < buildSteps.length - 1 && (
-                      <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-primary/35" />
-                    )}
-                    <span
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-mono shrink-0"
-                      style={{ background: "hsl(222 47% 4%)", border: `1.5px solid ${step.color}`, color: step.color, boxShadow: `0 0 14px ${step.color}40` }}
+            <div className="relative w-full max-w-[520px] lg:max-w-none">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-[28px] pointer-events-none"
+                style={{ border: "1px solid hsl(191 100% 50% / 0.45)", boxShadow: "0 0 24px hsl(191 100% 50% / 0.18)" }}
+              />
+              {["-top-3 -left-3", "-top-3 -right-3", "-bottom-3 -left-3", "-bottom-3 -right-3"].map((pos) => (
+                <span key={pos} aria-hidden="true" className={`absolute ${pos} w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_hsl(191_100%_50%)]`} />
+              ))}
+              <div
+                className="relative rounded-3xl p-[7px]"
+                style={{
+                  background: "linear-gradient(145deg, #00e5ff, #8b5cf6)",
+                  boxShadow: "0 0 36px hsl(191 100% 50% / 0.45), 0 0 80px hsl(262 80% 60% / 0.3)",
+                }}
+              >
+                <div className="relative rounded-[18px] overflow-hidden bg-black" style={{ aspectRatio: "5 / 4" }}>
+                  <video
+                    ref={videoRef}
+                    controls={playing}
+                    playsInline
+                    preload="none"
+                    poster="/video/portfolio-landscape-poster.jpg"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    aria-label="Video: AI receptionist and AI lead generation systems"
+                    onEnded={() => setPlaying(false)}
+                  >
+                    <source src="/video/portfolio-full-landscape.mp4" type="video/mp4" />
+                  </video>
+                  {!playing && (
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 flex items-center gap-3 text-[11px] font-mono text-white/90" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)" }}>
+                      <Play size={11} fill="currentColor" />
+                      <span>0:00 / 2:40</span>
+                      <span className="flex-1 h-[3px] rounded-full bg-white/25" />
+                      <Volume2 size={14} />
+                      <Maximize size={13} />
+                    </div>
+                  )}
+                  {!playing && (
+                    <button
+                      type="button"
+                      onClick={play}
+                      aria-label="Play the AI receptionist and lead generation video"
+                      className="absolute inset-0 flex items-center justify-center group"
                     >
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-foreground text-base font-semibold tracking-wide leading-tight">{step.title}</span>
-                      <span className="block text-foreground/85 text-sm font-mono">{step.sub}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* IT and CRM share one row so their titles line up */}
-            <div className="xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-6 items-start">
-              <div>
-              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">IT AND ADMIN OPERATIONS</p>
-              <ul className="space-y-2">
-                {itOps.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
-                    <CheckCircle size={15} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+                      <span
+                        className="w-[68px] h-[68px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
+                        style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 0 30px rgba(255,255,255,0.45)" }}
+                      >
+                        <Play size={28} className="text-[hsl(222_47%_8%)] ml-1" fill="currentColor" />
+                      </span>
+                    </button>
+                  )}
+                </div>
               </div>
-              <div>
-              <p className="text-primary text-xs tracking-[0.3em] uppercase font-mono mb-3">CRM OPERATIONS</p>
-              <ul className="space-y-2">
-                {crmOps.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
-                    <CheckCircle size={15} style={{ color: "#00f0ff" }} className="shrink-0 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              </div>
-            </div>
-
-            <div className="xl:col-span-2 grid grid-cols-3 gap-4 pt-4 text-center" style={{ borderTop: "1px solid hsl(191 100% 42% / 0.25)" }}>
               {[
-                { n: "100+", l: "Workflows" },
-                { n: "20+", l: "AI Agents" },
-                { n: "10+", l: "Pipelines" },
-              ].map((stat) => (
-                <div key={stat.l}>
-                  <p className="font-bold text-3xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.6)" }}>{stat.n}</p>
-                  <p className="text-foreground/80 text-xs font-mono mt-2">{stat.l}</p>
+                { n: "100+", l: "Workflows", pos: "-top-8 -left-8" },
+                { n: "20+", l: "AI Agents", pos: "-top-8 -right-4" },
+                { n: "10+", l: "Pipelines", pos: "-bottom-6 -right-4" },
+              ].map((c) => (
+                <div
+                  key={c.l}
+                  className={`absolute ${c.pos} z-10 px-4 py-2 rounded-2xl text-center`}
+                  style={{ border: "1px solid hsl(191 100% 50% / 0.55)", background: "hsl(222 47% 6% / 0.92)", backdropFilter: "blur(6px)", boxShadow: "0 0 20px hsl(191 100% 50% / 0.3)" }}
+                >
+                  <p className="font-bold text-2xl leading-none" style={{ color: "#00f0ff", textShadow: "0 0 12px hsl(191 100% 42% / 0.7)" }}>{c.n}</p>
+                  <p className="text-foreground/80 text-[10px] font-mono mt-1">{c.l}</p>
                 </div>
               ))}
+              <div
+                className="absolute left-[3%] -bottom-8 flex items-center gap-3 px-5 py-2.5 rounded-full text-xs font-mono tracking-wider text-foreground/95 whitespace-nowrap"
+                style={{ border: "1px solid hsl(191 100% 50% / 0.5)", background: "hsl(222 47% 7% / 0.92)", backdropFilter: "blur(6px)", boxShadow: "0 0 18px hsl(191 100% 50% / 0.2)" }}
+              >
+                <span className="flex items-end gap-[3px] h-4" aria-hidden="true">
+                  {[6, 12, 8, 14, 7].map((h, i) => (
+                    <span key={i} className="w-[3px] rounded-full bg-primary" style={{ height: h }} />
+                  ))}
+                </span>
+                AI Receptionist + AI Lead Generation
+              </div>
             </div>
           </motion.div>
         </div>
-
-        {/* ── BOTTOM NAV PILLS ─────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.05 }}
-          className="flex items-center justify-center gap-1 flex-wrap"
-        >
-          {bottomNav.map((item, i) => (
-            <span key={item} className="flex items-center gap-1">
-              <span
-                className="px-4 py-1.5 rounded-full text-foreground/50 text-[10px] font-mono tracking-widest hover:text-primary cursor-default transition-colors duration-200"
-                style={{ border: "1px solid hsl(215 30% 35% / 0.25)", background: "rgba(255,255,255,0.02)" }}
-              >
-                {item}
-              </span>
-              {i < bottomNav.length - 1 && <span className="text-foreground/15 text-xs">|</span>}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* ── TAGLINE ──────────────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="text-center mt-6 pb-4"
-        >
-          <p className="text-foreground/50 text-sm font-mono tracking-wide">Less manual work.</p>
-          <p
-            className="font-bold text-xl tracking-wide"
-            style={{ color: "#f59e0b", textShadow: "0 0 20px hsl(43 100% 55% / 0.45), 0 0 48px hsl(43 100% 55% / 0.2)" }}
-          >
-            Systems that keep running.
-          </p>
-        </motion.div>
-      </div>
       </div>
     </section>
   );

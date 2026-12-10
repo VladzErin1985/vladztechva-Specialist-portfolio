@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SectionTitle from "@/components/SectionTitle";
 import { motion, AnimatePresence } from "framer-motion";
 import cyberpunkWorkstation from "@/assets/cyberpunk_workstation.jpeg";
 import { ExternalLink, Bot, Workflow, Mail, Database, FileText, BarChart3, ArrowUpRight, Building2, Zap, LayoutGrid, Repeat, Settings, Circle, CheckCircle, Network, ZoomIn, X, ChevronLeft, ChevronRight, Layers } from "lucide-react";
@@ -615,23 +616,7 @@ const Projects = () => {
         <div className="max-w-7xl mx-auto relative z-10">
 
           {/* Header */}
-          <motion.div
-            initial={{ clipPath: "inset(0 100% 0 0)" }}
-            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12 max-w-2xl mx-auto"
-          >
-            <span className="inline-block text-primary text-xs font-semibold tracking-wider uppercase mb-3 px-4 py-1.5 rounded-full bg-primary/10">
-              What I've Built
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Featured <span className="text-primary">Projects</span>
-            </h2>
-            <p className="text-muted-foreground text-base">
-              Real working systems — every project here is live, tested, and production-ready.
-            </p>
-          </motion.div>
+          <SectionTitle eyebrow="What I've Built" title="Featured Projects" subtitle="Real working systems — every project here is live, tested, and production-ready." />
 
           {/* Filter tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-10">

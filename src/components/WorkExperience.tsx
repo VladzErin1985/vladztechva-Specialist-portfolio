@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import SectionTitle from "@/components/SectionTitle";
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin, Calendar, Rocket, Briefcase, Monitor, Network, Shield, Users, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -140,21 +141,7 @@ const WorkExperience = () => {
         }} />
       </div>
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ clipPath: "inset(0 100% 0 0)" }}
-          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 max-w-2xl mx-auto"
-        >
-          <span className="inline-block text-primary text-xs font-semibold tracking-wider uppercase mb-3 px-4 py-1.5 rounded-full bg-primary/10">
-            Where I've Been
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            Work <span className="text-primary">Experience</span>
-          </h2>
-          <p className="text-muted-foreground text-sm">Drag, scroll, or use the arrows to explore the timeline →</p>
-        </motion.div>
+        <SectionTitle eyebrow="Where I've Been" title="Work Experience" subtitle="Drag, scroll, or use the arrows to explore the timeline →" />
 
         <div className="relative">
           {/* Nav arrows — hidden on touch devices, native swipe handles it there */}

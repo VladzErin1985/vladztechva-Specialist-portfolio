@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SectionTitle from "@/components/SectionTitle";
 import { motion, AnimatePresence } from "framer-motion";
 import { Quote, Star, ZoomIn, X } from "lucide-react";
 import { useTilt } from "@/hooks/useTilt";
@@ -234,20 +235,7 @@ const Testimonials = () => {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ clipPath: "inset(0 100% 0 0)" }}
-          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 max-w-2xl mx-auto"
-        >
-          <span className="inline-block text-primary-foreground/80 text-xs font-semibold tracking-wider uppercase mb-3 px-4 py-1.5 rounded-full bg-primary-foreground/10 border border-primary-foreground/20">
-            What They Say
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
-            Client Testimonials
-          </h2>
-        </motion.div>
+        <SectionTitle eyebrow="What They Say" title="Client Testimonials" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto mb-12">
           {realFeedback.map((f) => (

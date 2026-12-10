@@ -15,13 +15,14 @@ const socialLinks = [
 ];
 
 const Footer = () => (
-  <footer className="border-t border-border py-10 px-6 bg-card">
-    <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div className="flex items-center gap-1.5">
-        <div className="w-6 h-6 rounded-md bg-primary flex items-center justify-center">
-          <span className="text-primary-foreground font-bold text-xs">V</span>
+  <footer className="relative py-10 px-6 bg-background" style={{ borderTop: "1px solid hsl(191 100% 50% / 0.3)", boxShadow: "0 -1px 28px hsl(191 100% 50% / 0.12)" }}>
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(50% 120% at 85% 100%, hsl(262 80% 45% / 0.2), transparent 70%), radial-gradient(40% 100% at 10% 100%, hsl(191 100% 42% / 0.1), transparent 70%)" }} />
+    <div className="relative max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="flex items-center gap-2">
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg, #00e5ff, #8b5cf6)", boxShadow: "0 0 14px hsl(191 100% 50% / 0.4)" }}>
+          <span className="text-background font-extrabold text-xs">V</span>
         </div>
-        <span className="text-foreground font-bold text-sm tracking-tight">Vladimir</span>
+        <span className="text-foreground font-bold text-base tracking-tight">Vladimir</span>
       </div>
 
       <div className="flex items-center gap-6">
@@ -46,7 +47,9 @@ const Footer = () => (
             rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
             whileHover={{ y: -3, scale: 1.1 }}
             transition={{ type: "spring" }}
-            className="text-muted-foreground hover:text-primary transition-colors"
+            aria-label={link.label}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/80 hover:text-primary transition-colors"
+            style={{ background: "hsl(222 47% 9%)", border: "1px solid hsl(191 100% 50% / 0.25)" }}
           >
             <link.icon size={16} />
           </motion.a>
@@ -54,7 +57,7 @@ const Footer = () => (
       </div>
     </div>
 
-    <div className="max-w-7xl mx-auto mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div className="relative max-w-7xl mx-auto mt-6 pt-6 border-t border-primary/15 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p className="text-muted-foreground text-xs flex items-center gap-1">
         © {new Date().getFullYear()} Vladimir Napigkit. Made with
         <motion.span

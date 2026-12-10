@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X, Layers, Briefcase, FolderOpen, MessageSquare, Mail, Wrench } from "lucide-react";
+import { Menu, X, ArrowRight, Layers, Briefcase, FolderOpen, MessageSquare, Mail, Wrench } from "lucide-react";
 
 const navLinks = [
   { label: "Services", href: "#services", icon: Layers },
@@ -24,16 +24,16 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-border transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-primary/20 transition-all duration-300 ${
         scrolled ? "bg-background/95 backdrop-blur-xl py-2" : "bg-background/90 backdrop-blur-lg py-4"
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6">
         <a href="#" className="flex items-center gap-1.5 group">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">V</span>
+          <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg, #00e5ff, #8b5cf6)", boxShadow: "0 0 16px hsl(191 100% 50% / 0.45)" }}>
+            <span className="text-background font-extrabold text-sm">V</span>
           </div>
-          <span className="text-foreground font-bold text-lg tracking-tight">Vladimir</span>
+          <span className="text-foreground font-bold text-xl tracking-tight">Vladimir <span className="text-primary">Napigkit</span></span>
         </a>
 
         {/* Desktop */}
@@ -42,7 +42,7 @@ const Navbar = () => {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="relative px-4 py-2 rounded-full text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                className="relative px-4 py-2 rounded-full text-foreground/75 hover:text-primary transition-colors text-sm font-medium"
                 onMouseEnter={() => setHoveredLink(link.href)}
                 onMouseLeave={() => setHoveredLink(null)}
               >
@@ -63,9 +63,10 @@ const Navbar = () => {
           href="#contact"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity glow-primary"
+          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-foreground font-semibold text-sm transition-colors hover:bg-primary/10"
+          style={{ border: "1px solid hsl(191 100% 50% / 0.6)", boxShadow: "0 0 18px hsl(191 100% 50% / 0.2), inset 0 0 12px hsl(262 80% 60% / 0.12)" }}
         >
-          Hire Me
+          Hire Me <ArrowRight size={14} />
         </motion.a>
 
         <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
@@ -89,7 +90,7 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden bg-card border-b border-border overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-primary/20 overflow-hidden"
           >
             <ul className="flex flex-col gap-1 px-6 py-4">
               {navLinks.map((link) => (
@@ -108,9 +109,10 @@ const Navbar = () => {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm glow-primary"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-foreground font-semibold text-sm"
+                  style={{ border: "1px solid hsl(191 100% 50% / 0.6)", boxShadow: "0 0 18px hsl(191 100% 50% / 0.2)" }}
                 >
-                  Hire Me
+                  Hire Me <ArrowRight size={14} />
                 </a>
               </li>
             </ul>

@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import SectionTitle from "@/components/SectionTitle";
+import Waves from "@/components/Waves";
 import { useInView } from "react-intersection-observer";
 import {
   SiN8N, SiAnthropic, SiNotion, SiSlack, SiZapier,
@@ -113,24 +115,9 @@ const Tools = () => {
         }} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
+      <Waves className="bottom-0" height={220} id="wvt" />
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ clipPath: "inset(0 100% 0 0)" }}
-          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 max-w-2xl mx-auto"
-        >
-          <span className="inline-block text-primary text-xs font-semibold tracking-wider uppercase mb-3 px-4 py-1.5 rounded-full bg-primary/10">
-            Tech Stack
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            Tools & <span className="text-primary">Technologies</span>
-          </h2>
-          <p className="text-muted-foreground text-base">
-            The platforms and technologies I use daily to build powerful automations and systems.
-          </p>
-        </motion.div>
+        <SectionTitle title="Tools & Technologies" eyebrow="Tech Stack" subtitle="The platforms and technologies I use daily to build powerful automations and systems." />
 
         {/* Icon grid */}
         <motion.div
@@ -143,13 +130,13 @@ const Tools = () => {
             <motion.div
               key={tool.name}
               variants={itemVariants}
-              whileHover={{ y: -6, scale: 1.06, rotateY: 360, boxShadow: "0 16px 40px hsl(191 100% 42% / 0.22), 0 0 0 1px hsl(191 100% 42% / 0.5)" }}
+              whileHover={{ y: -6, scale: 1.1 }}
               transition={{ duration: 0.55, ease: "easeInOut" }}
-              className="group flex flex-col items-center gap-3 p-5 rounded-2xl glass-card cursor-default"
+              className="group flex flex-col items-center gap-3 p-3 cursor-default"
               style={{ perspective: 1000 }}
             >
-              <span className="transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
-                <ToolIcon icon={tool.icon} color={tool.color} size={28} />
+              <span className="transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.55)]">
+                <ToolIcon icon={tool.icon} color={tool.color} size={40} />
               </span>
               <div className="text-center">
                 <p className="text-sm font-semibold text-foreground">{tool.name}</p>

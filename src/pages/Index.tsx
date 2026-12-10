@@ -1,7 +1,10 @@
 import { useState, useCallback } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import HowIWork from "@/components/HowIWork";
+import CtaBand from "@/components/CtaBand";
+
 import Services from "@/components/Services";
 import Tools from "@/components/Tools";
 import WorkExperience from "@/components/WorkExperience";
@@ -14,8 +17,6 @@ import PageLoader from "@/components/PageLoader";
 
 const Index = () => {
   const [loaded, setLoaded] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.3], [0, -100]);
   const onLoaderComplete = useCallback(() => setLoaded(true), []);
 
   return (
@@ -24,11 +25,10 @@ const Index = () => {
       <div className={`min-h-screen bg-background overflow-x-hidden scroll-smooth ${loaded ? "" : "opacity-0"}`}>
         <CustomCursor />
         <Navbar />
-        <motion.div style={{ y: heroY }}>
-          <Hero />
-        </motion.div>
+        <Hero />
         <Services />
         <Tools />
+        <HowIWork />
         <Projects />
         <WorkExperience />
         <div className="relative overflow-hidden">
@@ -47,6 +47,7 @@ const Index = () => {
           <Testimonials />
           <Contact />
         </div>
+        <CtaBand />
         <Footer />
       </div>
     </>

@@ -1,4 +1,5 @@
 import { useState, useRef, type FormEvent } from "react";
+import SectionTitle from "@/components/SectionTitle";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Linkedin, Send, ArrowRight } from "lucide-react";
 import { useInView } from "react-intersection-observer";
@@ -114,23 +115,7 @@ const Contact = () => {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ clipPath: "inset(0 100% 0 0)" }}
-          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 max-w-2xl mx-auto"
-        >
-          <span className="inline-block text-xs font-semibold tracking-wider uppercase mb-3 px-4 py-1.5 rounded-full" style={{ color: "#00f0ff", background: "rgba(0,240,255,0.12)", border: "1px solid rgba(0,240,255,0.3)", textShadow: "0 0 10px rgba(0,240,255,0.6)" }}>
-            Let's Connect
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4" style={{ color: "#ffffff", textShadow: "0 2px 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,240,255,0.15)" }}>
-            Ready to <span style={{ color: "#00f0ff", textShadow: "0 0 20px rgba(0,240,255,0.5)" }}>Automate</span>?
-          </h2>
-          <p className="text-base" style={{ color: "rgba(200,230,255,0.85)", textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>
-            Available for freelance projects, VA roles, GHL specialist roles, AI automation consulting, and long-term retainer arrangements.
-          </p>
-        </motion.div>
+        <SectionTitle eyebrow="Let's Connect" title="Ready to Automate?" subtitle="Available for freelance projects, VA roles, GHL specialist roles, AI automation consulting, and long-term retainer arrangements." />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Contact items */}
