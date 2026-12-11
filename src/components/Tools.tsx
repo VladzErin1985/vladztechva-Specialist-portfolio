@@ -86,14 +86,7 @@ const Tools = () => {
   return (
     <section id="tools" className="section-padding relative overflow-hidden" ref={ref}>
       {/* AI system video: full section height, from the bottom edge of My Expertise down */}
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          // top and bottom fade on the wrapper, so no hard line against the section above
-          maskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 92%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 92%)",
-        }}
-      >
+      <div className="absolute inset-0 pointer-events-none z-0">
         <video
           src="/video/hero-ai-system.mp4"
           autoPlay
@@ -101,15 +94,15 @@ const Tools = () => {
           muted
           playsInline
           aria-hidden="true"
-          className="absolute left-1/2 top-0 -translate-x-1/2 h-full w-auto max-w-full object-contain"
-          style={{
-            // soft side edges only
-            maskImage: "linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)",
-          }}
+          className="absolute inset-0 w-full h-full object-cover"
         />
         {/* Lighter wash: cards stay readable, video stays sharp */}
         <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.45)" }} />
+        {/* Theme-colour blends painted over the video edges (works in every browser, no hard lines) */}
+        <div className="absolute inset-x-0 top-0" style={{ height: "35%", background: "linear-gradient(to bottom, hsl(222 47% 4%) 0%, hsl(222 47% 4% / 0.85) 25%, hsl(222 47% 4% / 0.4) 65%, transparent 100%)" }} />
+        <div className="absolute inset-x-0 bottom-0" style={{ height: "40%", background: "linear-gradient(to top, hsl(222 47% 4%) 0%, hsl(222 47% 4% / 0.85) 30%, hsl(222 47% 4% / 0.4) 70%, transparent 100%)" }} />
+        <div className="absolute inset-y-0 left-0" style={{ width: "12%", background: "linear-gradient(to right, hsl(222 47% 4%), transparent)" }} />
+        <div className="absolute inset-y-0 right-0" style={{ width: "12%", background: "linear-gradient(to left, hsl(222 47% 4%), transparent)" }} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
       <Waves className="bottom-0" height={220} id="wvt" />
