@@ -32,7 +32,10 @@ const Services = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(55% 45% at 85% 60%, hsl(262 80% 45% / 0.22), transparent 70%), radial-gradient(45% 40% at 10% 20%, hsl(191 100% 42% / 0.12), transparent 70%)",
+            "radial-gradient(55% 45% at 85% 60%, hsl(262 80% 45% / 0.22), transparent 70%), radial-gradient(45% 40% at 10% 35%, hsl(191 100% 42% / 0.12), transparent 70%)",
+          // fade in from the top so there is no hard edge against the section above
+          maskImage: "linear-gradient(to bottom, transparent, #000 30%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 30%)",
         }}
       />
       <div className="max-w-7xl mx-auto relative z-10">

@@ -26,9 +26,9 @@ const Index = () => {
         <CustomCursor />
         <Navbar />
         <Hero />
+        <HowIWork />
         <Services />
         <Tools />
-        <HowIWork />
         <Projects />
         <WorkExperience />
         <div className="relative overflow-hidden">

@@ -85,8 +85,15 @@ const Tools = () => {
 
   return (
     <section id="tools" className="section-padding relative overflow-hidden" ref={ref}>
-      {/* AI system video, full-section background */}
-      <div className="absolute inset-0 pointer-events-none z-0">
+      {/* AI system video: full section height, from the bottom edge of My Expertise down */}
+      <div
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          // top and bottom fade on the wrapper, so no hard line against the section above
+          maskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 92%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 92%)",
+        }}
+      >
         <video
           src="/video/hero-ai-system.mp4"
           autoPlay
@@ -94,24 +101,15 @@ const Tools = () => {
           muted
           playsInline
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[80%] w-auto max-w-full object-contain"
+          className="absolute left-1/2 top-0 -translate-x-1/2 h-full w-auto max-w-full object-contain"
           style={{
-            // soft edges so the smaller video blends into the section background
-            maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)",
+            // soft side edges only
+            maskImage: "linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)",
           }}
         />
-        {/* Dark wash so the cards stay readable over video motion */}
-        <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.65)" }} />
-        {/* Top seal also hides text baked into the footage */}
-        <div className="absolute inset-x-0 top-0" style={{
-          height: "22%",
-          background: "linear-gradient(to bottom, hsl(222 47% 4%) 20%, transparent)",
-        }} />
-        <div className="absolute inset-x-0 bottom-0" style={{
-          height: "18%",
-          background: "linear-gradient(to top, hsl(222 47% 4%), transparent)",
-        }} />
+        {/* Lighter wash: cards stay readable, video stays sharp */}
+        <div className="absolute inset-0" style={{ background: "hsl(222 47% 4% / 0.45)" }} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
       <Waves className="bottom-0" height={220} id="wvt" />
@@ -146,9 +144,14 @@ const Tools = () => {
         </motion.div>
 
         {/* Marquee */}
-        <div className="relative overflow-hidden group">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
+        <div
+          className="relative overflow-hidden group"
+          style={{
+            // see-through side fade instead of solid panels, so no box shows over the video
+            maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+          }}
+        >
           <div className="flex gap-6 animate-marquee group-hover:[animation-play-state:paused]">
             {marqueeTools.map((tool, i) => (
               <div
