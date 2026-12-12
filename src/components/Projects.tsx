@@ -352,6 +352,14 @@ const CARDS_PER_PAGE = 2;
 // style). Going forward the current face turns away to the left while the next
 // face swings in from the right; going back is the mirror image. A sideways swipe
 // (x) is layered on the turn so the pages visibly sweep left on next and right on prev.
+// Glossy 3D orb look for the carousel arrows: lit from the top-left, bevelled edge, neon glow, dark rim.
+const orbStyle: React.CSSProperties = {
+  background: "radial-gradient(circle at 32% 24%, #8ff6ff 0%, #19c3e6 34%, #0a6a8c 70%, #04384f 100%)",
+  border: "2px solid rgba(255,255,255,0.35)",
+  boxShadow:
+    "inset 0 -7px 12px rgba(0,25,45,0.55), inset 0 3px 6px rgba(255,255,255,0.45), 0 10px 22px rgba(0,0,0,0.65), 0 0 26px rgba(0,240,255,0.65), 0 0 0 4px rgba(4,12,24,0.55)",
+};
+
 const CUBE_EASE = [0.65, 0, 0.35, 1] as const;
 const SWIPE = "28%";
 const cubeVariants = {
@@ -677,34 +685,36 @@ const Projects = () => {
           {/* ── CAROUSEL ── */}
           <div className="relative px-16 md:px-20">
 
-            {/* Prev arrow — left edge */}
+            {/* Prev arrow: glossy 3D orb that sits on top of the cards, always visible */}
             <motion.button
-              whileHover={page === 0 ? undefined : { scale: 1.12, backgroundColor: "hsl(191 70% 16%)" }}
-              whileTap={page === 0 ? undefined : { scale: 0.9 }}
+              whileHover={page === 0 ? undefined : { scale: 1.14, y: "-54%" }}
+              whileTap={page === 0 ? undefined : { scale: 0.92 }}
               onClick={goPrev}
-              style={{ position: "absolute", y: "-50%", backgroundColor: "hsl(222 47% 6%)" }}
+              style={{ ...orbStyle, position: "absolute", y: "-50%", opacity: page === 0 ? 0.5 : 1 }}
               disabled={page === 0}
               aria-label="Previous projects"
-              className={`left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border border border-primary/50 shadow-[0_4px_18px_rgba(0,0,0,0.6)] ${
-                page === 0 ? "cursor-not-allowed" : "cursor-pointer hover:border-primary"
+              className={`left-1 md:left-2 top-[130px] z-30 w-14 h-14 rounded-full flex items-center justify-center ${
+                page === 0 ? "cursor-not-allowed" : "cursor-pointer"
               }`}
             >
-              <ChevronLeft size={22} className={page === 0 ? "text-primary/30" : "text-primary"} />
+              <span aria-hidden="true" className="absolute top-[5px] left-[9px] right-[9px] h-[18px] rounded-full pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0))" }} />
+              <ChevronLeft size={28} strokeWidth={3.2} className="relative text-white" style={{ filter: "drop-shadow(0 2px 3px rgba(0,40,60,0.8))" }} />
             </motion.button>
 
-            {/* Next arrow — right edge */}
+            {/* Next arrow: glossy 3D orb that sits on top of the cards, always visible */}
             <motion.button
-              whileHover={page >= totalPages - 1 ? undefined : { scale: 1.12, backgroundColor: "hsl(191 70% 16%)" }}
-              whileTap={page >= totalPages - 1 ? undefined : { scale: 0.9 }}
+              whileHover={page >= totalPages - 1 ? undefined : { scale: 1.14, y: "-54%" }}
+              whileTap={page >= totalPages - 1 ? undefined : { scale: 0.92 }}
               onClick={goNext}
-              style={{ position: "absolute", y: "-50%", backgroundColor: "hsl(222 47% 6%)" }}
+              style={{ ...orbStyle, position: "absolute", y: "-50%", opacity: page >= totalPages - 1 ? 0.5 : 1 }}
               disabled={page >= totalPages - 1}
               aria-label="Next projects"
-              className={`right-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border border border-primary/50 shadow-[0_4px_18px_rgba(0,0,0,0.6)] ${
-                page >= totalPages - 1 ? "cursor-not-allowed" : "cursor-pointer hover:border-primary"
+              className={`right-1 md:right-2 top-[130px] z-30 w-14 h-14 rounded-full flex items-center justify-center ${
+                page >= totalPages - 1 ? "cursor-not-allowed" : "cursor-pointer"
               }`}
             >
-              <ChevronRight size={22} className={page >= totalPages - 1 ? "text-primary/30" : "text-primary"} />
+              <span aria-hidden="true" className="absolute top-[5px] left-[9px] right-[9px] h-[18px] rounded-full pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0))" }} />
+              <ChevronRight size={28} strokeWidth={3.2} className="relative text-white" style={{ filter: "drop-shadow(0 2px 3px rgba(0,40,60,0.8))" }} />
             </motion.button>
 
             {/* Cube card area — drag/swipe enabled. perspective gives the 3D depth;
