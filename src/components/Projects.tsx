@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import SectionTitle from "@/components/SectionTitle";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import cyberpunkWorkstation from "@/assets/cyberpunk_workstation.jpeg";
 import { ExternalLink, Bot, Workflow, Mail, Database, FileText, BarChart3, ArrowUpRight, Building2, Zap, LayoutGrid, Repeat, Settings, Circle, CheckCircle, Network, ZoomIn, X, ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { useInView } from "react-intersection-observer";
@@ -347,21 +347,35 @@ const projects = [
 
 const CARDS_PER_PAGE = 2;
 
-const slideVariants = {
-  enter: (dir: number) => ({
-    x: dir > 0 ? "100%" : "-100%",
-    opacity: 0,
-  }),
+// 3D cube turn between pages of projects. Each page is one face of a cube whose
+// pivot sits half a page-width behind the screen (transformOrigin z in the page
+// style). Going forward the current face turns away to the left while the next
+// face swings in from the right; going back is the mirror image. A sideways swipe
+// (x) is layered on the turn so the pages visibly sweep left on next and right on prev.
+const CUBE_EASE = [0.65, 0, 0.35, 1] as const;
+const SWIPE = "28%";
+const cubeVariants = {
+  enter: (dir: number) => ({ rotateY: dir > 0 ? 90 : -90, x: dir > 0 ? SWIPE : `-${SWIPE}`, opacity: 0.35, filter: "brightness(0.45)" }),
   center: {
+    rotateY: 0,
     x: 0,
     opacity: 1,
-    transition: { duration: 0.42, ease: [0.25, 0.46, 0.45, 0.94] },
+    filter: "brightness(1)",
+    transition: { duration: 0.75, ease: CUBE_EASE },
   },
   exit: (dir: number) => ({
-    x: dir > 0 ? "-100%" : "100%",
-    opacity: 0,
-    transition: { duration: 0.32, ease: "easeIn" },
+    rotateY: dir > 0 ? -90 : 90,
+    x: dir > 0 ? `-${SWIPE}` : SWIPE,
+    opacity: 0.35,
+    filter: "brightness(0.45)",
+    transition: { duration: 0.75, ease: CUBE_EASE },
   }),
+};
+// Reduced motion: plain cross-fade, no rotation.
+const fadeVariants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.25 } },
+  exit: { opacity: 0, transition: { duration: 0.2 } },
 };
 
 const Lightbox = ({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) => (
@@ -401,7 +415,21 @@ const Projects = () => {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [systemDialogOpen, setSystemDialogOpen] = useState(false);
   const [heavensDialogOpen, setHeavensDialogOpen] = useState(false);
-  const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
+  const { ref } = useInView({ threshold: 0.05, triggerOnce: true });
+  const reduceMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageW, setStageW] = useState(1000);
+
+  // Cube pivot depth = half the width of the card area, so the faces meet at the edges.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => setStageW(el.offsetWidth || 1000);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const filtered = activeFilter === "all"
     ? projects
@@ -651,33 +679,40 @@ const Projects = () => {
 
             {/* Prev arrow — left edge */}
             <motion.button
-              whileHover={{ scale: 1.12, backgroundColor: "hsl(191 100% 42% / 0.15)" }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={page === 0 ? undefined : { scale: 1.12, backgroundColor: "hsl(191 70% 16%)" }}
+              whileTap={page === 0 ? undefined : { scale: 0.9 }}
               onClick={goPrev}
+              style={{ position: "absolute", y: "-50%", backgroundColor: "hsl(222 47% 6%)" }}
               disabled={page === 0}
-              className={`absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border glass-card transition-all ${
-                page === 0 ? "opacity-20 cursor-not-allowed" : "cursor-pointer hover:border-primary/70"
+              aria-label="Previous projects"
+              className={`left-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border border border-primary/50 shadow-[0_4px_18px_rgba(0,0,0,0.6)] ${
+                page === 0 ? "cursor-not-allowed" : "cursor-pointer hover:border-primary"
               }`}
             >
-              <ChevronLeft size={22} className="text-primary" />
+              <ChevronLeft size={22} className={page === 0 ? "text-primary/30" : "text-primary"} />
             </motion.button>
 
             {/* Next arrow — right edge */}
             <motion.button
-              whileHover={{ scale: 1.12, backgroundColor: "hsl(191 100% 42% / 0.15)" }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={page >= totalPages - 1 ? undefined : { scale: 1.12, backgroundColor: "hsl(191 70% 16%)" }}
+              whileTap={page >= totalPages - 1 ? undefined : { scale: 0.9 }}
               onClick={goNext}
+              style={{ position: "absolute", y: "-50%", backgroundColor: "hsl(222 47% 6%)" }}
               disabled={page >= totalPages - 1}
-              className={`absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border glass-card transition-all ${
-                page >= totalPages - 1 ? "opacity-20 cursor-not-allowed" : "cursor-pointer hover:border-primary/70"
+              aria-label="Next projects"
+              className={`right-0 top-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center neon-border border border-primary/50 shadow-[0_4px_18px_rgba(0,0,0,0.6)] ${
+                page >= totalPages - 1 ? "cursor-not-allowed" : "cursor-pointer hover:border-primary"
               }`}
             >
-              <ChevronRight size={22} className="text-primary" />
+              <ChevronRight size={22} className={page >= totalPages - 1 ? "text-primary/30" : "text-primary"} />
             </motion.button>
 
-            {/* Sliding card area — drag/swipe enabled */}
+            {/* Cube card area — drag/swipe enabled. perspective gives the 3D depth;
+                overflow stays visible so the turning faces are not clipped. */}
             <motion.div
-              className="overflow-hidden cursor-grab active:cursor-grabbing"
+              ref={stageRef}
+              className="relative cursor-grab active:cursor-grabbing"
+              style={{ perspective: 1800 }}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.08}
@@ -686,14 +721,15 @@ const Projects = () => {
                 else if (info.offset.x > 50) goPrev();
               }}
             >
-              <AnimatePresence custom={dir} mode="wait">
+              <AnimatePresence custom={dir} mode="popLayout" initial={false}>
                 <motion.div
                   key={`${activeFilter}-${page}`}
                   custom={dir}
-                  variants={slideVariants}
+                  variants={reduceMotion ? fadeVariants : cubeVariants}
                   initial="enter"
-                  animate={inView ? "center" : "enter"}
+                  animate="center"
                   exit="exit"
+                  style={reduceMotion ? undefined : { transformOrigin: `50% 50% ${-stageW / 2}px`, backfaceVisibility: "hidden" }}
                   className="grid grid-cols-1 md:grid-cols-2 gap-6"
                 >
                   {visibleCards.map((project) => {

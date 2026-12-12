@@ -7,11 +7,12 @@ import {
   SiMake, SiOpenai, SiGoogle, SiSupabase,
   SiFigma, SiVercel, SiAirtable,
 } from "react-icons/si";
-import { Mic, Send, BarChart3, Link2, Target, Workflow, LayoutDashboard, ClipboardList, Clapperboard, MailCheck, ShieldCheck, MapPinned, Phone, Mail } from "lucide-react";
+import { Link2 } from "lucide-react";
 
 type ToolIcon =
   | { type: "si"; component: React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }> }
   | { type: "lucide"; component: React.ComponentType<{ size?: number; className?: string; color?: string }>; color: string }
+  | { type: "img"; src: string }
   | { type: "custom"; component: React.ComponentType<{ size?: number; color?: string }>; color: string };
 
 // Custom mark for Momentum AMS — three ascending slanted bars, matching their brand icon
@@ -32,13 +33,13 @@ interface Tool {
 
 const tools: Tool[] = [
   { name: "n8n", icon: { type: "si", component: SiN8N }, category: "Automation", color: "#EA4B71" },
-  { name: "Pipedrive", icon: { type: "lucide", component: Workflow, color: "#25CA3E" }, category: "CRM", color: "#25CA3E" },
-  { name: "Retell AI", icon: { type: "lucide", component: Mic, color: "#818CF8" }, category: "Voice AI", color: "#818CF8" },
-  { name: "Apollo.io", icon: { type: "lucide", component: Target, color: "#3B82F6" }, category: "Lead Gen", color: "#3B82F6" },
-  { name: "Instantly", icon: { type: "lucide", component: Send, color: "#F97316" }, category: "Outreach", color: "#F97316" },
+  { name: "Pipedrive", icon: { type: "img", src: "/images/tools/pipedrive.png" }, category: "CRM", color: "#25CA3E" },
+  { name: "Retell AI", icon: { type: "img", src: "/images/tools/retell.png" }, category: "Voice AI", color: "#818CF8" },
+  { name: "Apollo.io", icon: { type: "img", src: "/images/tools/apollo.svg" }, category: "Lead Gen", color: "#3B82F6" },
+  { name: "Instantly", icon: { type: "img", src: "/images/tools/instantly.png" }, category: "Outreach", color: "#F97316" },
   { name: "Notion", icon: { type: "si", component: SiNotion }, category: "Knowledge Base", color: "#E2E8F0" },
   { name: "Slack", icon: { type: "si", component: SiSlack }, category: "Notifications", color: "#4A154B" },
-  { name: "GoHighLevel", icon: { type: "lucide", component: BarChart3, color: "#2563EB" }, category: "CRM", color: "#2563EB" },
+  { name: "GoHighLevel", icon: { type: "img", src: "/images/tools/ghl.png" }, category: "CRM", color: "#2563EB" },
   { name: "Momentum AMS", icon: { type: "custom", component: MomentumMark, color: "#4361EE" }, category: "CRM", color: "#4361EE" },
   { name: "Zapier", icon: { type: "si", component: SiZapier }, category: "Automation", color: "#FF4A00" },
   { name: "Make.com", icon: { type: "si", component: SiMake }, category: "Automation", color: "#9B4DCA" },
@@ -49,14 +50,15 @@ const tools: Tool[] = [
   { name: "Figma", icon: { type: "si", component: SiFigma }, category: "Design", color: "#F24E1E" },
   { name: "Vercel", icon: { type: "si", component: SiVercel }, category: "Deploy", color: "#E2E8F0" },
   { name: "Airtable", icon: { type: "si", component: SiAirtable }, category: "Database", color: "#FCB400" },
-  { name: "Softr.io", icon: { type: "lucide", component: LayoutDashboard, color: "#5E6AD2" }, category: "Dashboard", color: "#5E6AD2" },
-  { name: "AppSheet", icon: { type: "lucide", component: ClipboardList, color: "#34A853" }, category: "Field App", color: "#34A853" },
-  { name: "AI Video", icon: { type: "lucide", component: Clapperboard, color: "#EC4899" }, category: "AI Video", color: "#EC4899" },
-  { name: "MillionVerifier", icon: { type: "lucide", component: MailCheck, color: "#22C55E" }, category: "Email Verification", color: "#22C55E" },
-  { name: "ZeroBounce", icon: { type: "lucide", component: ShieldCheck, color: "#FACC15" }, category: "Email Verification", color: "#FACC15" },
-  { name: "Outscraper", icon: { type: "lucide", component: MapPinned, color: "#38BDF8" }, category: "Lead Data", color: "#38BDF8" },
-  { name: "Quo", icon: { type: "lucide", component: Phone, color: "#A78BFA" }, category: "Business Phone", color: "#A78BFA" },
-  { name: "Postmark", icon: { type: "lucide", component: Mail, color: "#FDE047" }, category: "Email Delivery", color: "#FDE047" },
+  { name: "Softr.io", icon: { type: "img", src: "/images/tools/softr.png" }, category: "Dashboard", color: "#5E6AD2" },
+  { name: "AppSheet", icon: { type: "img", src: "/images/tools/appsheet.png" }, category: "Field App", color: "#34A853" },
+  { name: "Higgsfield", icon: { type: "img", src: "/images/tools/higgsfield.png" }, category: "AI Video", color: "#EC4899" },
+  { name: "HeyGen", icon: { type: "img", src: "/images/tools/heygen.ico" }, category: "AI Avatars", color: "#EC4899" },
+  { name: "MillionVerifier", icon: { type: "img", src: "/images/tools/millionverifier.ico" }, category: "Email Verification", color: "#22C55E" },
+  { name: "ZeroBounce", icon: { type: "img", src: "/images/tools/zerobounce.webp" }, category: "Email Verification", color: "#FACC15" },
+  { name: "Outscraper", icon: { type: "img", src: "/images/tools/outscraper.png" }, category: "Lead Data", color: "#38BDF8" },
+  { name: "Quo", icon: { type: "img", src: "/images/tools/quo.png" }, category: "Business Phone", color: "#A78BFA" },
+  { name: "Postmark", icon: { type: "img", src: "/images/tools/postmark.png" }, category: "Email Delivery", color: "#FDE047" },
 ];
 
 const containerVariants = {
@@ -71,6 +73,9 @@ const itemVariants = {
 const marqueeTools = [...tools, ...tools, ...tools];
 
 const ToolIcon = ({ icon, color, size = 28 }: { icon: ToolIcon; color: string; size?: number }) => {
+  if (icon.type === "img") {
+    return <img src={icon.src} alt="" width={size} height={size} loading="lazy" draggable={false} className="object-contain" style={{ width: size, height: size, borderRadius: size * 0.22 }} />;
+  }
   if (icon.type === "si") {
     const Icon = icon.component;
     return <Icon size={size} style={{ color }} />;
