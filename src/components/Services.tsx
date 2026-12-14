@@ -14,7 +14,7 @@ const services = [
   { icon: Globe, title: "GHL Systems & Funnels", description: "GoHighLevel setups: pipelines, funnels, quiz builders, A2P 10DLC, snapshots and round robin." },
   { icon: Layers, title: "Funnel Design & Integration", description: "Conversion funnels connected end to end: form, AI qualification, CRM stage and follow-up." },
   { icon: Code2, title: "Custom Website Design", description: "Business websites with an embedded AI voice assistant synced back to your CRM." },
-  { icon: Clapperboard, title: "AI Video Generation", description: "AI-generated brand pieces, product demos and avatar-led sales video." },
+  { icon: Clapperboard, title: "AI Video Building & Editing", description: "Building and editing AI video (brand pieces, product demos, avatar-led sales video), combined with automation so it is produced, sent and followed up end to end." },
 ];
 
 const containerVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
